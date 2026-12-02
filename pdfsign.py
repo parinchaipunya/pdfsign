@@ -29,6 +29,7 @@ APP = "pdfsign"
 VERSION = "1.0"
 CONFIG_PATH = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / APP / "config.json"
 
+DEFAULT_BOX = (260, 80)  # default visible-signature size in points (w, h)
 DEFAULT_STAMP = "Digitally signed by %(signer)s\nDate: %(ts)s"
 
 
@@ -460,7 +461,7 @@ def cli_sign(args) -> int:
         page_ix = (len(geoms) if args.page == -1 else args.page) - 1
         g = geoms[page_ix]
         W, H = g.display_size
-        bw, bh, m = 200, 60, 36
+        (bw, bh), m = DEFAULT_BOX, 36
         u = {"bl": m, "tl": m, "br": W - m - bw, "tr": W - m - bw}[args.corner]
         v = {"bl": H - m - bh, "br": H - m - bh, "tl": m, "tr": m}[args.corner]
         p1, p2 = g.to_pdf(u, v), g.to_pdf(u + bw, v + bh)
@@ -894,7 +895,7 @@ def run_gui(initial_pdf: str | None = None) -> int:
             self.drag_start = None
             if abs(u2 - u1) < 15 or abs(v2 - v1) < 8:
                 # a click: drop a default-size box centered there
-                bw, bh = 200, 60
+                bw, bh = DEFAULT_BOX
                 W, H = self.geoms[self.page - 1].display_size
                 u1 = max(0, min(W - bw, u1 - bw / 2)); v1 = max(0, min(H - bh, v1 - bh / 2))
                 u2, v2 = u1 + bw, v1 + bh

@@ -46,7 +46,7 @@ python3 -m venv --system-site-packages .venv
 `pdfsign` or `pdfsign file.pdf` (or **PDF Sign** in the app menu, or *Open With → PDF Sign* on a PDF).
 
 1. Choose your `.p12` once; the app remembers it. Tick *Remember in system keyring* in the password prompt and you won't be asked again (stored via `secret-tool`, never in a plain file). *Unlock / check* shows whose certificate it is and when it expires.
-2. Open a PDF. It starts on the last page. Drag a box where the signature goes (a single click drops a 200×60 box), or pick *Invisible (no stamp)*.
+2. Open a PDF. It starts on the last page. Drag a box where the signature goes (a single click drops a 260×80 box), or pick *Invisible (no stamp)*.
 3. **Sign & Save…** writes `name_signed.pdf` next to the original (`name_signed2.pdf`, … if that already exists).
 
 Optional settings in the sidebar: reason, location, stamp text, a handwritten-signature PNG/JPG (with or without text), and an RFC 3161 timestamp server (DigiCert, Sectigo and FreeTSA are preset). **Verify** checks the signatures in the open PDF.
@@ -89,7 +89,7 @@ pdfsign forget-password ~/me.p12     # remove the stored password from the keyri
 | `--in-place` | Overwrite the input file. |
 | `--page N` | 1-based page; `-1` = last page. Default `1`. |
 | `--box x1,y1,x2,y2` | Visible signature rectangle in PDF points, origin bottom-left. |
-| `--corner bl\|br\|tl\|tr` | Visible 200×60 pt box in a page corner (36 pt margin). |
+| `--corner bl\|br\|tl\|tr` | Visible 260×80 pt box in a page corner (36 pt margin). |
 | `--field NAME` | Fill this existing empty signature field, or give the new field this name. |
 | `--reason`, `--location`, `--contact` | Signature metadata. |
 | `--text TEXT` | Stamp text. Placeholders: `%(signer)s`, `%(ts)s`, `%(reason)s`, `%(location)s`; `\n` = newline. Default: `Digitally signed by %(signer)s\nDate: %(ts)s`. |
